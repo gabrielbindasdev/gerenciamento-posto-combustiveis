@@ -2,6 +2,7 @@ package postodecombustivel.entrevistajunior.Entity;
 
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
 import lombok.*;
 
 import java.math.BigDecimal;
@@ -20,11 +21,12 @@ public class BombasDeCombustivel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
+    @NotBlank(message = "é necessario que a bomba tenha um nome")
     private String nome;
 
    @ManyToOne
    @JoinColumn(name = "combustivel_id")
-    private TiposdeCombustivel tiposdeCombustivel;
+   private TiposdeCombustivel tiposdeCombustivel;
 
 
 }
